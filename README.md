@@ -1,0 +1,127 @@
+# GameGenesisOS — Self-Improving Agentic AAA Game Development Platform
+
+An original, reviewable game-production platform with an agent workflow, performance-driven 3D facial motion, a reproducible character asset generator, an Unreal Engine runtime bridge, and optional paid cinematic generation. Designed for **console-quality targets**, not a claim of PS5 certification or a finished AAA game.
+
+## What works now
+
+- Nine deterministic production agents build a machine-readable vertical-slice design: gameplay, world topology, original characters, quests/dialogue, face rigs, cinematics, optimization budgets, playtest checks and bounded repair. Optional LangGraph orchestration and an optional OpenAI-compatible creative director add graph execution and model-generated creative notes; native execution has no model cost.
+- Canonical 52-channel facial animation contract (ARKit-style curve names), independent asymmetric eye and mouth motion, calibration, time-domain smoothing, fast blink onset, tracking-loss decay, optional phoneme/viseme mapping and rig retargeting. A consenting performer's local webcam or video can drive curves through optional MediaPipe Face Landmarker; no camera frames leave the machine. Actual capture requires separately supplied model weights and a consenting performer.
+- Reproducible original Blender character, skeletal hierarchy, shape keys on the face, skin/cloth/metal materials and GLB export. Preview art is procedural and stylized, with a subset of the full facial contract; replace with a licensed photoreal custom rig for the high-fidelity pipeline.
+- Unreal C++ Blueprint-spawnable component parses timestamped facial clips and interpolates explicitly mapped skeletal morph targets. MetaHuman users can use Epic's native Animator/Live Link rather than assuming generic morph names match MetaHuman's control rig.
+- Authenticated FastAPI planning/review API, durable SQLite manifests, transactional idempotency and graph-neighborhood retrieval for characters, locations and quests. Local MCP tools support planning and curve creation. Runway REST adapter submits approved offline cinematic requests; no generation is triggered by planning.
+- Tests, Dockerfile, CI, architecture and engine integration guide.
+
+## Original art direction
+
+Inspired by a manually reviewed sample of the owner's private cinematic and athletic action visual references: warm/cool motivated lighting, expressive reactions, tactile armor and fabrics, and strong silhouettes. The public repository includes **no private Drive images, file IDs, celebrity likenesses, existing-game characters or copied assets**. Aster Vale and the other characters are original fictional concepts.
+
+## Quick start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+genesis plan examples/brief.json output/manifest.json
+genesis face-demo output/face.json
+python -m unittest discover -s tests -v
+# Blender 4.3+ produces a skinned preview mesh with real morph keys and optional expression animation.
+blender -b --python blender/build_character.py -- output/hero.glb output/face.json
+# Render face expressions from original 3D geometry:
+blender -b output/hero.blend --python blender/render_preview.py -- output/renders
+```
+The generated `.blend`, `.glb` and `.json` are yours to inspect and modify. The demo uses synthetic curves; it is not recorded human facial performance. The production character can consume the same schema after retargeting.
+
+## Real facial performance (webcam or recorded footage)
+
+```bash
+pip install -e '.[capture]'
+# Download the official Face Landmarker model (`face_landmarker.task`) via MediaPipe documentation.
+# Use only a local clip shot with the performer's express consent.
+genesis capture private-media/actor.mov /path/to/face_landmarker.task output/actor-face.json --consent --seconds 30
+# Capture from webcam device 0:
+genesis capture 0 /path/to/face_landmarker.task output/live-face.json --camera --consent --seconds 15
+genesis validate-face output/actor-face.json
+```
+Webcam capture is an offline recording workflow that exports the track after capture, not a live streaming connector. Unreal plays the timestamped track; for true realtime capture on MetaHuman use Epic's native Live Link. Single photographs are art references, not ground truth for temporal expression or real-life emotional state.
+
+### Face pipeline
+
+```text
+Consenting performer/video -> face landmark model -> 52-channel canonical frames
+    -> optional neutral calibration -> transient-preserving EMA -> tracking-loss decay
+    -> target rig mapping -> Unreal component / Blender shape keys -> timed 3D deformation
+NPC dialogue -> authored emotion + aligned phonemes -> canonical frames (synthetic fallback)
+```
+
+When no human performance is available, synthetic emotion/viseme clips can animate characters; they are explicitly labeled and do not masquerade as facial capture. The viseme mapper accepts aligned phonemes from a speech aligner, and does not itself recognize speech.
+
+## Agentic production workflow
+
+```mermaid
+flowchart TD
+  B[Game brief] --> D[Game Designer]
+  D --> W[World Builder]
+  W --> C[Character Director]
+  C --> N[Narrative Agent]
+  N --> F[Face Director]
+  F --> S[Cinematic Director]
+  S --> G[Graphics Agent]
+  G --> T[Manifest Playtest]
+  T --> I[Bounded Improvement]
+  I -->|repair and recheck| T
+  I -->|passes| H[Human review]
+  I -->|exhausted| X[Quality gate failure]
+  H --> U[Engine / asset artist handoff]
+```
+
+```bash
+pip install -e '.[agent]'
+genesis plan examples/brief.json output/graph.json --engine langgraph
+# Explicit optional LLM creative enrichment; set endpoint/model/key in your local environment.
+export GENESIS_LLM_BASE_URL=https://your-provider.example/v1
+export GENESIS_LLM_MODEL=your-model
+export GENESIS_LLM_KEY=your-secret
+genesis plan examples/brief.json output/ai-manifest.json --llm
+```
+Model output is schema-validated and cannot execute shell commands, mutate source or spend generation credits. Creative output needs human review. Graph retrieval is a concrete SQLite adjacency store, not a vector-embedding GraphRAG product. Automated repair checks broken structural relationships; it does not evaluate photorealism or autonomously modify its own source.
+
+## API & operational setup
+
+```bash
+export GENESIS_API_TOKEN=$(python -c 'import secrets; print(secrets.token_urlsafe(32))')
+export GENESIS_DB=output/genesis.sqlite
+uvicorn gamegenesis.api:app --host 127.0.0.1 --port 8000
+curl -H "Authorization: Bearer $GENESIS_API_TOKEN" -H 'Content-Type: application/json' \
+  -d @examples/brief.json http://127.0.0.1:8000/v1/productions
+```
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /health` | liveness |
+| `POST /v1/productions` | create idempotent plan |
+| `GET /v1/productions/{id}` | retrieve manifest |
+| `POST /v1/productions/{id}/review` | record explicit review |
+| `GET /v1/productions/{id}/memory/{node}` | linked narrative context |
+| `POST /v1/face/expression` | generate one canonical NPC expression frame |
+
+`docker build -t gamegenesis .` then `docker run --rm -p 127.0.0.1:8000:8000 -e GENESIS_API_TOKEN -v genesis-data:/app/output gamegenesis`. For internet-facing or multi-tenant production deploy behind TLS, per-user identity, authorization, request-size/rate limits, managed storage, backups and proper secrets management. The included single-workspace API is not a multi-tenant cloud service.
+
+Local MCP: `pip install -e '.[mcp]' && python -m gamegenesis.mcp_server`. This exposes two bounded tool methods on stdio; there is no A2A service, hosted vector database or distributed cluster in this version.
+
+## Runway cinematic integration
+
+`gamegenesis.runway.Runway` accepts an explicitly approved image-to-video request using the current model, ratio, duration and a licensed HTTPS reference. `submit()` returns a task ID. `wait()` polls by ID and returns provider output URLs; archive valid outputs before expiration. POST generation is never blindly retried because it can incur charges. Set `RUNWAYML_API_SECRET` locally; never put keys in Git. No live paid task was invoked in local testing.
+
+## Unreal Engine / high-fidelity path
+
+See [engine integration guide](docs/UNREAL.md). Import a properly licensed full-body character with a visually validated facial rig, PBR textures, wrinkle maps, eye occlusion, hair and skeletal LODs. Add the `GenesisFace` plugin for generic custom rigs, or use MetaHuman Animator/Live Link for native MetaHuman control rigs. Run Unreal Insights on actual target hardware before claiming a performance target. PS5 SDKs and official console deployment are not included.
+
+## Validation & scope
+
+The local Python tests cover native agent execution, repair, SQLite, API authorization, facial filtering/retargeting, consent and mocked external adapters. CI includes the optional LangGraph branch. Blender is exercised locally to generate the original preview. MediaPipe capture requires its optional packages and model, paid Runway and LLM calls require credentials, and Unreal plugin build/hardware verification must run on a machine with the engine. This is a production-oriented foundation; high-end photoreal assets, actual Unreal gameplay levels, full body deformation, distributed orchestration, live service deployment and hardware-qualified certification are not supplied by this repository.
+
+## Primary docs
+- [MetaHuman Animator, real-time animation](https://dev.epicgames.com/documentation/metahuman/realtime-animation-for-metahumans-in-unreal-engine)
+- [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/python)
+- [Runway API](https://docs.dev.runwayml.com/)
+- [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
