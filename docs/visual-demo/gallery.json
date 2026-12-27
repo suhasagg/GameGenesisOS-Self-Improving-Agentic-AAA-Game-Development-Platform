@@ -1,0 +1,313 @@
+{
+  "title": "Relic Signal \u00b7 GameGenesisOS Visual Demo",
+  "concept_views": 30,
+  "actual_rig_renders": 4,
+  "items": [
+    {
+      "id": 1,
+      "group": "characters",
+      "category": "Character designs",
+      "title": "Aster Vale",
+      "description": "Lead expedition scout; original cinematic identity.",
+      "path": "characters/01-aster-vale.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 2,
+      "group": "characters",
+      "category": "Character designs",
+      "title": "Iona Reed",
+      "description": "Field engineer with slate armor and amber plates.",
+      "path": "characters/02-iona-reed.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 3,
+      "group": "characters",
+      "category": "Character designs",
+      "title": "Maren Quinn",
+      "description": "Arena champion with ceramic armor and athletic silhouette.",
+      "path": "characters/03-maren-quinn.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 4,
+      "group": "characters",
+      "category": "Character designs",
+      "title": "Niko Fen",
+      "description": "Archivist with charcoal expedition coat and copper hardware.",
+      "path": "characters/04-niko-fen.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 5,
+      "group": "characters",
+      "category": "Character designs",
+      "title": "Expedition team",
+      "description": "Four original protagonists shown together for scale and silhouette.",
+      "path": "characters/05-expedition-team.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 6,
+      "group": "characters",
+      "category": "Character designs",
+      "title": "Materials and armor",
+      "description": "Close-up visual target for fabric grain, surface wear and ceramic armor.",
+      "path": "characters/06-material-detail.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 7,
+      "group": "expressions",
+      "category": "Facial expression targets",
+      "title": "Neutral focus",
+      "description": "Relaxed cheeks, steady gaze and natural resting mouth.",
+      "path": "expressions/07-neutral.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 8,
+      "group": "expressions",
+      "category": "Facial expression targets",
+      "title": "Joy",
+      "description": "Raised cheek muscles, smiling lips and eye narrowing.",
+      "path": "expressions/08-joy.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 9,
+      "group": "expressions",
+      "category": "Facial expression targets",
+      "title": "Surprise",
+      "description": "Lifted eyebrows, widened eyes and open jaw.",
+      "path": "expressions/09-surprise.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 10,
+      "group": "expressions",
+      "category": "Facial expression targets",
+      "title": "Anger",
+      "description": "Lowered brows, compressed lips and tense gaze.",
+      "path": "expressions/10-anger.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 11,
+      "group": "expressions",
+      "category": "Facial expression targets",
+      "title": "Sadness",
+      "description": "Inner brow lift, worried eyes and downturned mouth.",
+      "path": "expressions/11-sadness.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 12,
+      "group": "expressions",
+      "category": "Facial expression targets",
+      "title": "Fear",
+      "description": "Wide eyes, stretched mouth and visible jaw tension.",
+      "path": "expressions/12-fear.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 13,
+      "group": "environments",
+      "category": "World and environments",
+      "title": "Industrial outpost",
+      "description": "Rain-washed arrival zone, wet surface reflections and warm industrial lights.",
+      "path": "environments/13-industrial-outpost.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 14,
+      "group": "environments",
+      "category": "World and environments",
+      "title": "Expedition hub",
+      "description": "Amber-lit underground workshop and team base.",
+      "path": "environments/14-expedition-hub.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 15,
+      "group": "environments",
+      "category": "World and environments",
+      "title": "Overgrown ruins",
+      "description": "Moss-covered monumental gate, woodland and natural daylight.",
+      "path": "environments/15-overgrown-ruins.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 16,
+      "group": "environments",
+      "category": "World and environments",
+      "title": "Subterranean cavern",
+      "description": "Reflective water, mineral formations and luminous cave walls.",
+      "path": "environments/16-subterranean-cavern.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 17,
+      "group": "environments",
+      "category": "World and environments",
+      "title": "Mountain reservoir",
+      "description": "High-altitude dawn vista and atmospheric depth.",
+      "path": "environments/17-mountain-reservoir.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 18,
+      "group": "environments",
+      "category": "World and environments",
+      "title": "Coastal research station",
+      "description": "Derelict coastal facility at twilight with surf and storm clouds.",
+      "path": "environments/18-coastal-research-station.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 19,
+      "group": "gameplay",
+      "category": "Gameplay concept views",
+      "title": "Third-person exploration",
+      "description": "Over-the-shoulder approach to the industrial outpost.",
+      "path": "gameplay/19-third-person-exploration.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 20,
+      "group": "gameplay",
+      "category": "Gameplay concept views",
+      "title": "Beacon interaction",
+      "description": "Close-up of the investigation mechanic at a luminous signal beacon.",
+      "path": "gameplay/20-beacon-interaction.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 21,
+      "group": "gameplay",
+      "category": "Gameplay concept views",
+      "title": "NPC dialogue",
+      "description": "Face-to-face conversation concept with expressive character acting.",
+      "path": "gameplay/21-npc-dialogue.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 22,
+      "group": "gameplay",
+      "category": "Gameplay concept views",
+      "title": "Companion traversal",
+      "description": "Two explorers navigating overgrown monumental ruins.",
+      "path": "gameplay/22-companion-traversal.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 23,
+      "group": "gameplay",
+      "category": "Gameplay concept views",
+      "title": "Ravine bridge",
+      "description": "Traversal challenge across a precarious bridge.",
+      "path": "gameplay/23-ravine-bridge.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 24,
+      "group": "gameplay",
+      "category": "Gameplay concept views",
+      "title": "Artifact recovery",
+      "description": "Team discovers and retrieves a glowing mineral artifact.",
+      "path": "gameplay/24-artifact-recovery.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 25,
+      "group": "cinematics",
+      "category": "Cinematic storyboards",
+      "title": "Aerial establishing shot",
+      "description": "Wide reveal of the fictional ruins and mountain landscape.",
+      "path": "cinematics/25-aerial-establishing-shot.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 26,
+      "group": "cinematics",
+      "category": "Cinematic storyboards",
+      "title": "Iona: concern",
+      "description": "Film-style close-up with worried facial performance.",
+      "path": "cinematics/26-iona-concern.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 27,
+      "group": "cinematics",
+      "category": "Cinematic storyboards",
+      "title": "Signal reaction",
+      "description": "Aster reacts to the unexpected radio transmission.",
+      "path": "cinematics/27-signal-reaction.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 28,
+      "group": "cinematics",
+      "category": "Cinematic storyboards",
+      "title": "Stormlight silhouette",
+      "description": "Dramatic figure framed in a weathered industrial hall.",
+      "path": "cinematics/28-stormlight-silhouette.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 29,
+      "group": "cinematics",
+      "category": "Cinematic storyboards",
+      "title": "Dialogue close-up",
+      "description": "Cinematic conversation with distinct emotional performances.",
+      "path": "cinematics/29-dialogue-closeup.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 30,
+      "group": "cinematics",
+      "category": "Cinematic storyboards",
+      "title": "Expedition finale",
+      "description": "The team departs an archive through monumental sunlit arches.",
+      "path": "cinematics/30-expedition-finale.jpg",
+      "kind": "ai-concept"
+    },
+    {
+      "id": 31,
+      "group": "rig-renders",
+      "category": "Actual Blender rig renders",
+      "title": "Anger \u2014 rendered",
+      "description": "Actual original procedural mesh with anger shape-key values.",
+      "path": "rig-renders/anger.jpg",
+      "kind": "actual-blender-render"
+    },
+    {
+      "id": 32,
+      "group": "rig-renders",
+      "category": "Actual Blender rig renders",
+      "title": "Joy \u2014 rendered",
+      "description": "Actual original procedural mesh with joy shape-key values.",
+      "path": "rig-renders/joy.jpg",
+      "kind": "actual-blender-render"
+    },
+    {
+      "id": 33,
+      "group": "rig-renders",
+      "category": "Actual Blender rig renders",
+      "title": "Neutral \u2014 rendered",
+      "description": "Actual original procedural mesh at neutral face settings.",
+      "path": "rig-renders/neutral.jpg",
+      "kind": "actual-blender-render"
+    },
+    {
+      "id": 34,
+      "group": "rig-renders",
+      "category": "Actual Blender rig renders",
+      "title": "Surprise \u2014 rendered",
+      "description": "Actual original procedural mesh with surprise shape-key values.",
+      "path": "rig-renders/surprise.jpg",
+      "kind": "actual-blender-render"
+    }
+  ]
+}

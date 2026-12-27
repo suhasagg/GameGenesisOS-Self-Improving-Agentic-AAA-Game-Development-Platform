@@ -1,5 +1,11 @@
 # GameGenesisOS — Self-Improving Agentic AAA Game Development Platform
 
+## Visual demo — Relic Signal
+
+[Explore the 34-screen visual gallery](docs/visual-demo/README.md) — 30 original AI-generated character, expression, environment, gameplay and cinematic concepts, plus four actual Blender face-rig renders. Concept images specify the intended visual direction; they are not captured Unreal/PS5 gameplay.
+
+[![Relic Signal cinematic visual target](docs/visual-demo/cinematics/25-aerial-establishing-shot.jpg)](docs/visual-demo/README.md)
+
 An original, reviewable game-production platform with an agent workflow, performance-driven 3D facial motion, a reproducible character asset generator, an Unreal Engine runtime bridge, and optional paid cinematic generation. Designed for **console-quality targets**, not a claim of PS5 certification or a finished AAA game.
 
 ## What works now
