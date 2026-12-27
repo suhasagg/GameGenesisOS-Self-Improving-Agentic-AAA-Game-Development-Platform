@@ -7,7 +7,9 @@
 IMPLEMENT_MODULE(FDefaultModuleImpl, GenesisFace)
 UGenesisFaceComponent::UGenesisFaceComponent() { PrimaryComponentTick.bCanEverTick = true; }
 bool UGenesisFaceComponent::LoadTrackJson(const FString& Json) {
-    if(Json.Len()>32*1024*1024) return false;
+    if(Json.Len()>32*1024*1024 || ChannelMap.IsEmpty()) return false;
+    TSet<FName> Targets;
+    for(const auto& Pair:ChannelMap) { if(Pair.Key.IsNone()||Pair.Value.IsNone()||Targets.Contains(Pair.Value)) return false; Targets.Add(Pair.Value); }
     TSharedPtr<FJsonObject> Root;
     if(!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root)||!Root.IsValid()) return false;
     FString Schema;

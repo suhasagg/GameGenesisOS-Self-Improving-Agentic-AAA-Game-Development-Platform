@@ -1,6 +1,7 @@
 """SQLite manifest and review repository; durable idempotency and graph memory."""
 import json, sqlite3
 from pathlib import Path
+from contextlib import contextmanager
 from hashlib import sha256
 from datetime import datetime, timezone
 from .agents import Brief,run
@@ -13,8 +14,13 @@ class Store:
 CREATE TABLE IF NOT EXISTS reviews(id TEXT PRIMARY KEY REFERENCES jobs(id),decision TEXT NOT NULL,reviewer TEXT NOT NULL,updated TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS nodes(job TEXT NOT NULL REFERENCES jobs(id),id TEXT NOT NULL,kind TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(job,id));
 CREATE TABLE IF NOT EXISTS edges(job TEXT NOT NULL REFERENCES jobs(id),src TEXT NOT NULL,dst TEXT NOT NULL,rel TEXT NOT NULL,PRIMARY KEY(job,src,dst,rel),FOREIGN KEY(job,src) REFERENCES nodes(job,id),FOREIGN KEY(job,dst) REFERENCES nodes(job,id));''')
+    @contextmanager
     def connection(self):
-        c=sqlite3.connect(self.path,timeout=10); c.execute('PRAGMA foreign_keys=ON'); c.execute('PRAGMA journal_mode=WAL'); return c
+        c=sqlite3.connect(self.path,timeout=10)
+        try:
+            c.execute('PRAGMA foreign_keys=ON'); c.execute('PRAGMA journal_mode=WAL')
+            with c: yield c
+        finally: c.close()
     def create(self,brief:Brief,engine='native'):
         jid=sha256(f'{brief.key}:{engine}'.encode()).hexdigest(); result=run(brief,engine=engine); result['id']=jid
         with self.connection() as c:

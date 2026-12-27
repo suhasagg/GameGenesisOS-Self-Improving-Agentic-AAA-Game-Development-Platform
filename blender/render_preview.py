@@ -4,6 +4,8 @@ from pathlib import Path
 from mathutils import Vector
 args=sys.argv[sys.argv.index('--')+1:]; out=Path(args[0]).resolve();out.mkdir(parents=True,exist_ok=True)
 scene=bpy.context.scene
+for ob in bpy.data.objects:
+    if ob.type=='MESH' and ob.data.shape_keys: ob.data.shape_keys.animation_data_clear()
 scene.render.engine='CYCLES'; scene.cycles.samples=16;scene.cycles.use_denoising=False;scene.render.resolution_x=720;scene.render.resolution_y=720;scene.render.resolution_percentage=100
 scene.world.color=(.14,.14,.14)
 def orient(obj, target):obj.rotation_euler=(Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()

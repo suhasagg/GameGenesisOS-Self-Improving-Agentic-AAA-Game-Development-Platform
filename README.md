@@ -29,7 +29,7 @@ blender -b --python blender/build_character.py -- output/hero.glb output/face.js
 # Render face expressions from original 3D geometry:
 blender -b output/hero.blend --python blender/render_preview.py -- output/renders
 ```
-The generated `.blend`, `.glb` and `.json` are yours to inspect and modify. The demo uses synthetic curves; it is not recorded human facial performance. The production character can consume the same schema after retargeting.
+The generated `.blend`, `.glb` and `.json` are yours to inspect and modify. For a prebuilt, original character preview, download [AsterVale-preview.zip](assets/AsterVale-preview.zip) (animated GLB and rig metrics). The demo uses synthetic curves; it is not recorded human facial performance. The production character can consume the same schema after retargeting.
 
 ## Real facial performance (webcam or recorded footage)
 
