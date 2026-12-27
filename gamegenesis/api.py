@@ -8,6 +8,7 @@ from typing import Literal
 from .agents import Brief
 from .store import Store
 from .face import performance, PRESETS
+from .gamebuild import compile_game
 
 @asynccontextmanager
 async def lifespan(app):
@@ -61,3 +62,16 @@ def memory(jid:str,node:str):
 def expression(request:Expression):
     try: return performance(**request.model_dump()).json()
     except ValueError as e: raise HTTPException(422,str(e))
+
+class PlayableRequest(Request):
+    seed:int=Field(default=42,ge=0,lt=2**31)
+    difficulty:Literal['story','normal','challenge']='normal'
+    theme:Literal['auto','industrial','forest','coastal','desert','snow']='auto'
+@app.post('/v1/playable-manifest',dependencies=[Depends(auth)])
+def playable(request:PlayableRequest):
+    data=request.model_dump();options={k:data.pop(k) for k in ('seed','difficulty','theme','engine')}
+    try:
+        config,report=compile_game(Brief(**data),**options)
+        return {'config':config,'report':report}
+    except ValueError as e:raise HTTPException(422,str(e))
+    except ImportError:raise HTTPException(503,'install agent extra for LangGraph')

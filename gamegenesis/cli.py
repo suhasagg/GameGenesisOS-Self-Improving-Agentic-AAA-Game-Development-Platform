@@ -13,6 +13,11 @@ def main():
     p=sub.add_parser('validate-face'); p.add_argument('input',type=Path)
     p=sub.add_parser('runway-mesh'); p.add_argument('model'); g=p.add_mutually_exclusive_group(required=True); g.add_argument('--prompt'); g.add_argument('--views',type=Path); p.add_argument('--approve-paid',action='store_true')
     p=sub.add_parser('runway-wait'); p.add_argument('task_id'); p.add_argument('--timeout',type=int,default=300)
+    p=sub.add_parser('build-game'); p.add_argument('brief',type=Path); p.add_argument('destination',type=Path); p.add_argument('--seed',type=int,default=42); p.add_argument('--engine',choices=['native','langgraph'],default='native'); p.add_argument('--difficulty',choices=['story','normal','challenge'],default='normal'); p.add_argument('--theme',choices=['auto','industrial','forest','coastal','desert','snow'],default='auto'); p.add_argument('--character-glb',type=Path); p.add_argument('--face-track',type=Path); p.add_argument('--face-consent',action='store_true'); p.add_argument('--playtest',action='store_true'); p.add_argument('--improve',action='store_true'); p.add_argument('--godot',default='godot')
+    p=sub.add_parser('playtest-game'); p.add_argument('project',type=Path); p.add_argument('--godot',default='godot'); p.add_argument('--improve',action='store_true')
+    p=sub.add_parser('pack-game'); p.add_argument('project',type=Path); p.add_argument('destination',type=Path); p.add_argument('--godot',default='godot')
+    p=sub.add_parser('export-game'); p.add_argument('project',type=Path); p.add_argument('destination',type=Path); p.add_argument('--godot',default='godot'); p.add_argument('--preset',choices=['Linux','Windows','Web'],default='Linux')
+    p=sub.add_parser('inspect-glb'); p.add_argument('input',type=Path)
     args=ap.parse_args()
     if args.cmd=='plan':
         result=run(Brief(**json.loads(args.brief.read_text())),engine=args.engine)
@@ -29,6 +34,29 @@ def main():
         if not args.approve_paid: ap.error('explicit --approve-paid required; authorized images only')
         from .runway import Runway
         print(Runway().submit_mesh(model=args.model,approved=True,prompt_text=args.prompt,references=json.loads(args.views.read_text()) if args.views else None)); return
+    elif args.cmd=='build-game':
+        from .gamebuild import build_game,engine_playtest,improve_game
+        if args.improve and not args.playtest: ap.error('--improve requires --playtest')
+        report=build_game(Brief(**json.loads(args.brief.read_text())),args.destination,seed=args.seed,engine=args.engine,difficulty=args.difficulty,theme=args.theme,hero_glb=args.character_glb,face_track=args.face_track,face_consent=args.face_consent)
+        print(json.dumps({'project':str(args.destination),'layout':report['layout_validation']},indent=2))
+        if args.playtest:
+            outcome=improve_game(args.destination,godot=args.godot) if args.improve else engine_playtest(args.destination,godot=args.godot)
+            (args.destination/'playtest-report.json').write_text(json.dumps(outcome,indent=2));print(json.dumps(outcome,indent=2))
+            if not outcome['passed']:raise SystemExit(1)
+        return
+    elif args.cmd=='playtest-game':
+        from .gamebuild import engine_playtest,improve_game
+        result=improve_game(args.project,godot=args.godot) if args.improve else engine_playtest(args.project,godot=args.godot)
+        print(json.dumps(result,indent=2));raise SystemExit(0 if result['passed'] else 1)
+    elif args.cmd=='pack-game':
+        from .gamebuild import pack_game
+        print(pack_game(args.project,args.destination,godot=args.godot));return
+    elif args.cmd=='export-game':
+        from .gamebuild import export_game
+        print(export_game(args.project,args.destination,godot=args.godot,preset=args.preset));return
+    elif args.cmd=='inspect-glb':
+        from .gamebuild import inspect_glb
+        print(json.dumps(inspect_glb(args.input),indent=2));return
     elif args.cmd=='runway-wait':
         from .runway import Runway
         print(json.dumps(Runway().wait(args.task_id,args.timeout),indent=2)); return

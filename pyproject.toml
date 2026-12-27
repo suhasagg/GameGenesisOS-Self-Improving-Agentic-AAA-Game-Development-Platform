@@ -15,3 +15,5 @@ mcp = ["mcp>=1.8,<2"]
 genesis = "gamegenesis.cli:main"
 [tool.setuptools.packages.find]
 include = ["gamegenesis*"]
+[tool.setuptools.package-data]
+gamegenesis = ["runtime/godot/project.godot", "runtime/godot/main.tscn", "runtime/godot/game.json", "runtime/godot/export_presets.cfg", "runtime/godot/scripts/*.gd"]

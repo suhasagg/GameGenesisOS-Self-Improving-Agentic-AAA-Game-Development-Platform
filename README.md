@@ -1,5 +1,27 @@
 # GameGenesisOS — Self-Improving Agentic AAA Game Development Platform
 
+## Playable 3D game — download & run
+
+**[Download RelicSignal.pck](demos/RelicSignal.pck)** and launch with Godot 4.8:
+
+```bash
+godot --main-pack demos/RelicSignal.pck
+```
+
+Or compile a new seeded original 3D adventure from a natural-language brief:
+
+```bash
+pip install -e .
+genesis build-game examples/brief.json output/my-game --seed 42 --theme forest --playtest --improve
+godot --path output/my-game
+genesis pack-game output/my-game output/MyGame.pck
+```
+
+The verified native runtime includes procedural 3D world geometry, third-person camera and physical locomotion, NPC expression/dialogue, guardian pursuit/combat, objective gates, medkit/relic inventory, persistence, automated full-mission playtesting and bounded balance refinement. It supports five environment palettes and three difficulty modes. The PCK is game data requiring a compatible Godot engine; standalone desktop/web exports require matching templates.
+
+- [Playable game guide](docs/PLAYABLE_GAME.md) · [PCK engine report](demos/playtest-pack-report.json) · [validation evidence](demos/validation.json)
+- Unreal Editor level-generation and packaging handoff scripts are provided under `unreal/tools/` (Unreal unverified locally). The tested Godot runtime is a stylized playable vertical slice, not a console-quality photoreal game or arbitrary genre generator.
+
 ## Visual demo — Relic Signal
 
 [Explore the 34-screen visual gallery](docs/visual-demo/README.md) — 30 original AI-generated character, expression, environment, gameplay and cinematic concepts, plus four actual Blender face-rig renders. Concept images specify the intended visual direction; they are not captured Unreal/PS5 gameplay.
@@ -112,7 +134,7 @@ curl -H "Authorization: Bearer $GENESIS_API_TOKEN" -H 'Content-Type: application
 
 `docker build -t gamegenesis .` then `docker run --rm -p 127.0.0.1:8000:8000 -e GENESIS_API_TOKEN -v genesis-data:/app/output gamegenesis`. For internet-facing or multi-tenant production deploy behind TLS, per-user identity, authorization, request-size/rate limits, managed storage, backups and proper secrets management. The included single-workspace API is not a multi-tenant cloud service.
 
-Local MCP: `pip install -e '.[mcp]' && python -m gamegenesis.mcp_server`. This exposes two bounded tool methods on stdio; there is no A2A service, hosted vector database or distributed cluster in this version.
+Local MCP: `pip install -e '.[mcp]' && python -m gamegenesis.mcp_server`. This exposes three bounded tool methods on stdio; there is no A2A service, hosted vector database or distributed cluster in this version.
 
 ## Runway 3D asset and cinematic integration
 
@@ -135,7 +157,7 @@ See [engine integration guide](docs/UNREAL.md). Import a properly licensed full-
 
 ## Validation & scope
 
-The local Python tests cover native agent execution, repair, SQLite, API authorization, facial filtering/retargeting, consent and mocked external adapters. CI includes the optional LangGraph branch. Blender is exercised locally to generate the original preview. MediaPipe capture requires its optional packages and model, paid Runway and LLM calls require credentials, and Unreal plugin build/hardware verification must run on a machine with the engine. This is a production-oriented foundation; high-end photoreal assets, actual Unreal gameplay levels, full body deformation, distributed orchestration, live service deployment and hardware-qualified certification are not supplied by this repository.
+The local Python tests cover native agent execution, repair, SQLite, API authorization, facial filtering/retargeting, consent and mocked external adapters. CI includes the optional LangGraph branch. Blender is exercised locally to generate the original preview. MediaPipe capture requires its optional packages and model, paid Runway and LLM calls require credentials, and Unreal plugin build/hardware verification must run on a machine with the engine. This is a production-oriented foundation; high-end photoreal assets, finished Unreal gameplay levels, full body deformation, distributed orchestration, live service deployment and hardware-qualified certification are not supplied by this repository. The Godot vertical slice and runtime pack are verified through actual headless physics playtests. Standalone platform builds and graphical quality still require human verification.
 
 ## Primary docs
 - [MetaHuman Animator, real-time animation](https://dev.epicgames.com/documentation/metahuman/realtime-animation-for-metahumans-in-unreal-engine)

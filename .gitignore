@@ -10,3 +10,6 @@ private-media/
 *.blend1
 *.glb
 *.blend
+.godot/
+*.uid
+*.import

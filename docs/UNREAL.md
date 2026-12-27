@@ -15,3 +15,20 @@
 - Visual closeup tests across emotion presets and captured dialogue, lips/teeth intersection, blink and tracking-loss cases.
 - Native Unreal compile and automated engine tests, packaged desktop playtest, target hardware frame-time/memory evidence.
 - Privacy controls for performer footage and retention, service identity and audit logging, asset license manifest, crash monitoring.
+
+## Generated level and packaging workflow
+
+Generate a Godot-tested `game.json` using `genesis build-game`. In an Unreal Editor project with Python Editor Script Plugin enabled, supply the absolute source and a **fresh** destination map path, then run `unreal/tools/generate_level.py` via the editor's Python console or `-ExecutePythonScript` option. Example Python console commands (substitute your actual paths):
+
+```python
+import os, runpy
+os.environ['GENESIS_GAME_JSON'] = '/absolute/path/output/my-game/game.json'
+os.environ['GENESIS_LEVEL_PATH'] = '/Game/Genesis/RelicSignalGenerated'
+# Optional: a local, authorized GLB and an installed UE glTF/Interchange importer.
+# os.environ['GENESIS_CHARACTER_GLB'] = '/absolute/path/character.glb'
+runpy.run_path('/absolute/path/unreal/tools/generate_level.py', run_name='__main__')
+```
+
+The script builds the graybox, PlayerStart, light and explicit actor tags (`GenesisObjective`, `GenesisEnemy`, `GenesisGate`) for Blueprint binding. It does **not** port the Godot gameplay logic to Blueprints, synthesize high-fidelity assets, or set a project's custom GameMode. Attach your UE game-specific Blueprints or C++ gameplay system. The optional `unreal/tools/package_unreal.py` invokes a local RunUAT BuildCookRun for an already configured Unreal game project, with explicit platform and fresh archive directory; UE compile and export were not available here.
+
+Primary editor API references: [LevelEditorSubsystem](https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/LevelEditorSubsystem), [EditorActorSubsystem](https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/EditorActorSubsystem), [AssetImportTask](https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/AssetImportTask).

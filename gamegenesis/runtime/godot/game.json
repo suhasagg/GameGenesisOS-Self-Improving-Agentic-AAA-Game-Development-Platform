@@ -1,0 +1,640 @@
+{
+  "schema": "genesis.playable.v1",
+  "title": "Relic Signal",
+  "genre": "third-person cinematic exploration",
+  "premise": "A team of explorers follows an unexpected signal through an abandoned industrial outpost and overgrown ruins.",
+  "seed": 42,
+  "difficulty": "normal",
+  "theme": "industrial",
+  "palette": {
+    "sky": "273a49",
+    "fog": "526e75",
+    "ground": "333f42",
+    "road": "536368",
+    "stone": "606b63",
+    "foliage": "375b47",
+    "sun": "ffd6af"
+  },
+  "manifest_id": "57a87bad977f8e709d00709d5bf7a32956ee931402a23c34c9657de266db3cbc",
+  "spawn": [
+    0,
+    9
+  ],
+  "world_bounds": [
+    -10,
+    10,
+    -74,
+    13
+  ],
+  "zones": [
+    {
+      "id": "arrival",
+      "z": 0,
+      "theme": "industrial"
+    },
+    {
+      "id": "hub",
+      "z": -26,
+      "theme": "expedition"
+    },
+    {
+      "id": "ruins",
+      "z": -57,
+      "theme": "ruins"
+    }
+  ],
+  "markers": {
+    "beacon": [
+      0,
+      1
+    ],
+    "guide": [
+      0,
+      -23
+    ],
+    "relic": [
+      0,
+      -65
+    ],
+    "extract": [
+      0,
+      -27
+    ]
+  },
+  "guide": {
+    "name": "Iona Reed",
+    "role": "Field engineer",
+    "dialogue": [
+      {
+        "line": "You made it. We have a narrow window.",
+        "emotion": "neutral"
+      },
+      {
+        "line": "The signal is still alive!",
+        "emotion": "joy"
+      },
+      {
+        "line": "Wait. Something moved beyond the gate.",
+        "emotion": "fear"
+      }
+    ]
+  },
+  "hero": {
+    "name": "Aster Vale"
+  },
+  "enemies": [
+    {
+      "id": "drone-1",
+      "x": -1.6,
+      "z": -47,
+      "hp": 65,
+      "damage": 10
+    },
+    {
+      "id": "drone-2",
+      "x": 1.9000000000000001,
+      "z": -52,
+      "hp": 65,
+      "damage": 10
+    }
+  ],
+  "objective_ids": [
+    "beacon",
+    "guide",
+    "defeat",
+    "relic",
+    "extract"
+  ],
+  "objectives": [
+    "Find an abandoned signal beacon",
+    "Ask about the route",
+    "Disable the guardian drones",
+    "Recover an artifact and return safely",
+    "Return to the expedition hub"
+  ],
+  "face_presets": {
+    "neutral": {},
+    "joy": {
+      "mouthSmileLeft": 0.9,
+      "mouthSmileRight": 0.9,
+      "cheekSquintLeft": 0.52,
+      "cheekSquintRight": 0.52
+    },
+    "anger": {
+      "browDownLeft": 0.8,
+      "browDownRight": 0.8,
+      "eyeSquintLeft": 0.65,
+      "eyeSquintRight": 0.65,
+      "mouthPressLeft": 0.55,
+      "mouthPressRight": 0.55,
+      "noseSneerLeft": 0.4
+    },
+    "sadness": {
+      "browInnerUp": 0.8,
+      "mouthFrownLeft": 0.7,
+      "mouthFrownRight": 0.7,
+      "eyeLookDownLeft": 0.2,
+      "eyeLookDownRight": 0.2
+    },
+    "surprise": {
+      "browInnerUp": 0.8,
+      "browOuterUpLeft": 0.75,
+      "browOuterUpRight": 0.75,
+      "eyeWideLeft": 0.85,
+      "eyeWideRight": 0.85,
+      "jawOpen": 0.65
+    },
+    "fear": {
+      "browInnerUp": 0.75,
+      "eyeWideLeft": 0.8,
+      "eyeWideRight": 0.8,
+      "mouthStretchLeft": 0.65,
+      "mouthStretchRight": 0.65,
+      "jawOpen": 0.3
+    },
+    "disgust": {
+      "noseSneerLeft": 0.8,
+      "noseSneerRight": 0.8,
+      "mouthUpperUpLeft": 0.6,
+      "mouthUpperUpRight": 0.6,
+      "browDownLeft": 0.4
+    }
+  },
+  "props": [
+    {
+      "kind": "barrel",
+      "zone": "arrival",
+      "x": -4.98,
+      "z": 4.73,
+      "width": 1.0,
+      "depth": 0.91,
+      "height": 1.29,
+      "rotation": 1.512,
+      "collider": true
+    },
+    {
+      "kind": "barrel",
+      "zone": "arrival",
+      "x": -4.87,
+      "z": -1.53,
+      "width": 0.82,
+      "depth": 0.97,
+      "height": 2.41,
+      "rotation": -2.975,
+      "collider": true
+    },
+    {
+      "kind": "crate",
+      "zone": "arrival",
+      "x": -7.58,
+      "z": 3.95,
+      "width": 1.14,
+      "depth": 1.16,
+      "height": 1.78,
+      "rotation": 2.32,
+      "collider": true
+    },
+    {
+      "kind": "crate",
+      "zone": "arrival",
+      "x": -7.5,
+      "z": -3.13,
+      "width": 0.92,
+      "depth": 1.57,
+      "height": 1.94,
+      "rotation": -2.559,
+      "collider": true
+    },
+    {
+      "kind": "crate",
+      "zone": "arrival",
+      "x": -6.04,
+      "z": -3.06,
+      "width": 1.01,
+      "depth": 0.83,
+      "height": 2.29,
+      "rotation": -2.357,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "arrival",
+      "x": -4.84,
+      "z": -4.05,
+      "width": 1.3,
+      "depth": 1.51,
+      "height": 2.01,
+      "rotation": -1.933,
+      "collider": true
+    },
+    {
+      "kind": "crate",
+      "zone": "arrival",
+      "x": -4.7,
+      "z": -5.33,
+      "width": 1.03,
+      "depth": 0.86,
+      "height": 1.65,
+      "rotation": -2.507,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "arrival",
+      "x": 6.45,
+      "z": 6.55,
+      "width": 0.93,
+      "depth": 1.08,
+      "height": 2.88,
+      "rotation": 1.268,
+      "collider": true
+    },
+    {
+      "kind": "barrel",
+      "zone": "arrival",
+      "x": 7.29,
+      "z": 2.14,
+      "width": 0.94,
+      "depth": 1.38,
+      "height": 1.46,
+      "rotation": -0.757,
+      "collider": true
+    },
+    {
+      "kind": "barrel",
+      "zone": "arrival",
+      "x": 7.46,
+      "z": -5.5,
+      "width": 1.06,
+      "depth": 1.41,
+      "height": 1.16,
+      "rotation": 2.022,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "arrival",
+      "x": 6.23,
+      "z": -8.5,
+      "width": 1.53,
+      "depth": 1.25,
+      "height": 3.01,
+      "rotation": -1.806,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "arrival",
+      "x": 6.2,
+      "z": 8.13,
+      "width": 1.17,
+      "depth": 1.01,
+      "height": 1.69,
+      "rotation": 0.386,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "arrival",
+      "x": 7.71,
+      "z": -1.4,
+      "width": 1.27,
+      "depth": 1.09,
+      "height": 3.79,
+      "rotation": -2.272,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "arrival",
+      "x": 4.89,
+      "z": -8.88,
+      "width": 0.89,
+      "depth": 1.3,
+      "height": 3.22,
+      "rotation": -0.489,
+      "collider": true
+    },
+    {
+      "kind": "crate",
+      "zone": "hub",
+      "x": -6.15,
+      "z": -24.12,
+      "width": 1.17,
+      "depth": 1.0,
+      "height": 2.55,
+      "rotation": 2.78,
+      "collider": true
+    },
+    {
+      "kind": "lamp",
+      "zone": "hub",
+      "x": -7.6,
+      "z": -22.44,
+      "width": 1.23,
+      "depth": 1.01,
+      "height": 2.79,
+      "rotation": -2.441,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "hub",
+      "x": -5.18,
+      "z": -35.74,
+      "width": 1.38,
+      "depth": 1.38,
+      "height": 3.72,
+      "rotation": 1.646,
+      "collider": true
+    },
+    {
+      "kind": "lamp",
+      "zone": "hub",
+      "x": -8.42,
+      "z": -18.74,
+      "width": 1.04,
+      "depth": 1.31,
+      "height": 2.71,
+      "rotation": -2.181,
+      "collider": true
+    },
+    {
+      "kind": "crate",
+      "zone": "hub",
+      "x": -6.82,
+      "z": -20.54,
+      "width": 1.22,
+      "depth": 0.8,
+      "height": 1.91,
+      "rotation": -3.019,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "hub",
+      "x": -8.28,
+      "z": -19.5,
+      "width": 1.05,
+      "depth": 0.85,
+      "height": 3.46,
+      "rotation": 2.808,
+      "collider": true
+    },
+    {
+      "kind": "crate",
+      "zone": "hub",
+      "x": -7.65,
+      "z": -19.81,
+      "width": 1.58,
+      "depth": 1.23,
+      "height": 1.35,
+      "rotation": 1.004,
+      "collider": true
+    },
+    {
+      "kind": "lamp",
+      "zone": "hub",
+      "x": 5.21,
+      "z": -25.46,
+      "width": 1.29,
+      "depth": 1.57,
+      "height": 3.6,
+      "rotation": 1.604,
+      "collider": true
+    },
+    {
+      "kind": "lamp",
+      "zone": "hub",
+      "x": 5.36,
+      "z": -29.69,
+      "width": 1.6,
+      "depth": 1.32,
+      "height": 2.23,
+      "rotation": 0.11,
+      "collider": true
+    },
+    {
+      "kind": "crate",
+      "zone": "hub",
+      "x": 5.57,
+      "z": -34.55,
+      "width": 0.82,
+      "depth": 1.24,
+      "height": 2.65,
+      "rotation": -3.096,
+      "collider": true
+    },
+    {
+      "kind": "lamp",
+      "zone": "hub",
+      "x": 7.21,
+      "z": -31.31,
+      "width": 1.52,
+      "depth": 1.49,
+      "height": 1.2,
+      "rotation": -1.646,
+      "collider": true
+    },
+    {
+      "kind": "lamp",
+      "zone": "hub",
+      "x": 6.59,
+      "z": -25.23,
+      "width": 1.38,
+      "depth": 1.51,
+      "height": 2.61,
+      "rotation": -1.615,
+      "collider": true
+    },
+    {
+      "kind": "pillar",
+      "zone": "hub",
+      "x": 7.97,
+      "z": -32.07,
+      "width": 0.88,
+      "depth": 1.14,
+      "height": 2.19,
+      "rotation": -0.207,
+      "collider": true
+    },
+    {
+      "kind": "lamp",
+      "zone": "hub",
+      "x": 4.73,
+      "z": -22.99,
+      "width": 1.32,
+      "depth": 0.85,
+      "height": 3.04,
+      "rotation": 1.889,
+      "collider": true
+    },
+    {
+      "kind": "ruin",
+      "zone": "ruins",
+      "x": -5.57,
+      "z": -63.07,
+      "width": 1.16,
+      "depth": 1.14,
+      "height": 1.78,
+      "rotation": -1.572,
+      "collider": true
+    },
+    {
+      "kind": "ruin",
+      "zone": "ruins",
+      "x": -6.41,
+      "z": -49.92,
+      "width": 1.24,
+      "depth": 0.84,
+      "height": 3.8,
+      "rotation": 2.111,
+      "collider": true
+    },
+    {
+      "kind": "ruin",
+      "zone": "ruins",
+      "x": -8.48,
+      "z": -50.17,
+      "width": 0.93,
+      "depth": 1.19,
+      "height": 1.6,
+      "rotation": -0.622,
+      "collider": true
+    },
+    {
+      "kind": "ruin",
+      "zone": "ruins",
+      "x": -5.21,
+      "z": -66.76,
+      "width": 1.11,
+      "depth": 1.54,
+      "height": 3.2,
+      "rotation": -1.349,
+      "collider": true
+    },
+    {
+      "kind": "rock",
+      "zone": "ruins",
+      "x": -8.62,
+      "z": -47.29,
+      "width": 1.24,
+      "depth": 1.37,
+      "height": 1.43,
+      "rotation": -1.277,
+      "collider": true
+    },
+    {
+      "kind": "ruin",
+      "zone": "ruins",
+      "x": -6.99,
+      "z": -56.17,
+      "width": 1.4,
+      "depth": 0.85,
+      "height": 2.64,
+      "rotation": 0.018,
+      "collider": true
+    },
+    {
+      "kind": "rock",
+      "zone": "ruins",
+      "x": -5.18,
+      "z": -47.97,
+      "width": 0.86,
+      "depth": 0.95,
+      "height": 2.67,
+      "rotation": 1.101,
+      "collider": true
+    },
+    {
+      "kind": "ruin",
+      "zone": "ruins",
+      "x": 6.24,
+      "z": -48.34,
+      "width": 1.26,
+      "depth": 1.26,
+      "height": 1.11,
+      "rotation": -2.626,
+      "collider": true
+    },
+    {
+      "kind": "rock",
+      "zone": "ruins",
+      "x": 7.01,
+      "z": -56.55,
+      "width": 1.55,
+      "depth": 0.96,
+      "height": 3.01,
+      "rotation": -1.642,
+      "collider": true
+    },
+    {
+      "kind": "tree",
+      "zone": "ruins",
+      "x": 5.06,
+      "z": -54.15,
+      "width": 1.17,
+      "depth": 1.54,
+      "height": 3.62,
+      "rotation": -3.083,
+      "collider": true
+    },
+    {
+      "kind": "rock",
+      "zone": "ruins",
+      "x": 8.79,
+      "z": -47.28,
+      "width": 0.86,
+      "depth": 0.97,
+      "height": 1.74,
+      "rotation": 2.722,
+      "collider": true
+    },
+    {
+      "kind": "ruin",
+      "zone": "ruins",
+      "x": 8.28,
+      "z": -59.56,
+      "width": 0.93,
+      "depth": 1.47,
+      "height": 2.97,
+      "rotation": 0.702,
+      "collider": true
+    },
+    {
+      "kind": "rock",
+      "zone": "ruins",
+      "x": 6.77,
+      "z": -53.71,
+      "width": 1.24,
+      "depth": 1.55,
+      "height": 1.29,
+      "rotation": 2.376,
+      "collider": true
+    },
+    {
+      "kind": "tree",
+      "zone": "ruins",
+      "x": 5.0,
+      "z": -64.7,
+      "width": 1.24,
+      "depth": 1.02,
+      "height": 2.69,
+      "rotation": 1.367,
+      "collider": true
+    }
+  ],
+  "budget": {
+    "target_fps": 60,
+    "gpu_ms": 12,
+    "max_triangles": 200000,
+    "max_texture_mib": 256
+  },
+  "player": {
+    "max_hp": 100,
+    "walk_speed": 5.5,
+    "attack_damage": 35,
+    "heal_amount": 40
+  },
+  "review_required": true
+}

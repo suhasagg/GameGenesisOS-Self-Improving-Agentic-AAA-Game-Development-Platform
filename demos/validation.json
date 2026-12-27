@@ -1,0 +1,156 @@
+{
+  "engine": "Godot 4.8 stable, headless physics runtime",
+  "source_game": {
+    "passed": true,
+    "reason": "completed",
+    "checks": {
+      "all_guardians_defeated": true,
+      "combat": true,
+      "dialogue_and_expression": true,
+      "full_quest_loop": true,
+      "inventory_relic": true,
+      "optional_face_track_loaded": true,
+      "optional_imported_morph_rig": true,
+      "physical_gate_locked_and_unlocked": true,
+      "physical_traversal": true,
+      "save_roundtrip": true
+    },
+    "ticks": 971,
+    "health_min": 80,
+    "attack_count": 4,
+    "stage": 5
+  },
+  "pack_game": {
+    "passed": true,
+    "reason": "completed",
+    "checks": {
+      "all_guardians_defeated": true,
+      "combat": true,
+      "dialogue_and_expression": true,
+      "full_quest_loop": true,
+      "inventory_relic": true,
+      "optional_face_track_loaded": true,
+      "optional_imported_morph_rig": true,
+      "physical_gate_locked_and_unlocked": true,
+      "physical_traversal": true,
+      "save_roundtrip": true
+    },
+    "ticks": 971,
+    "health_min": 80,
+    "attack_count": 4,
+    "stage": 5
+  },
+  "challenge": {
+    "passed": true,
+    "reason": "completed",
+    "checks": {
+      "all_guardians_defeated": true,
+      "combat": true,
+      "dialogue_and_expression": true,
+      "full_quest_loop": true,
+      "inventory_relic": true,
+      "physical_gate_locked_and_unlocked": true,
+      "physical_traversal": true,
+      "save_roundtrip": true
+    },
+    "ticks": 1084,
+    "health_min": 55,
+    "attack_count": 9,
+    "stage": 5
+  },
+  "imported_original_glb_and_synthetic_face_track": {
+    "passed": true,
+    "reason": "completed",
+    "checks": {
+      "all_guardians_defeated": true,
+      "combat": true,
+      "dialogue_and_expression": true,
+      "full_quest_loop": true,
+      "inventory_relic": true,
+      "optional_face_track_loaded": true,
+      "optional_imported_morph_rig": true,
+      "physical_gate_locked_and_unlocked": true,
+      "physical_traversal": true,
+      "save_roundtrip": true
+    },
+    "ticks": 939,
+    "health_min": 94,
+    "attack_count": 2,
+    "stage": 5
+  },
+  "deliberately_overpowered_enemy_repair": {
+    "passed": true,
+    "attempts": [
+      {
+        "revision": 0,
+        "passed": false,
+        "reason": "timeout or player defeated",
+        "checks": {
+          "all_guardians_defeated": false,
+          "combat": true,
+          "dialogue_and_expression": true,
+          "full_quest_loop": false,
+          "inventory_relic": false,
+          "optional_face_track_loaded": true,
+          "optional_imported_morph_rig": true,
+          "physical_gate_locked_and_unlocked": true,
+          "physical_traversal": true,
+          "save_roundtrip": false
+        },
+        "ticks": 644,
+        "health_min": 0,
+        "attack_count": 7,
+        "stage": 2
+      },
+      {
+        "revision": 1,
+        "passed": false,
+        "reason": "timeout or player defeated",
+        "checks": {
+          "all_guardians_defeated": false,
+          "combat": true,
+          "dialogue_and_expression": true,
+          "full_quest_loop": false,
+          "inventory_relic": false,
+          "optional_face_track_loaded": true,
+          "optional_imported_morph_rig": true,
+          "physical_gate_locked_and_unlocked": true,
+          "physical_traversal": true,
+          "save_roundtrip": false
+        },
+        "ticks": 644,
+        "health_min": 0,
+        "attack_count": 7,
+        "stage": 2
+      },
+      {
+        "revision": 2,
+        "passed": true,
+        "reason": "completed",
+        "checks": {
+          "all_guardians_defeated": true,
+          "combat": true,
+          "dialogue_and_expression": true,
+          "full_quest_loop": true,
+          "inventory_relic": true,
+          "optional_face_track_loaded": true,
+          "optional_imported_morph_rig": true,
+          "physical_gate_locked_and_unlocked": true,
+          "physical_traversal": true,
+          "save_roundtrip": true
+        },
+        "ticks": 1002,
+        "health_min": 28,
+        "attack_count": 6,
+        "stage": 5
+      }
+    ]
+  },
+  "unverified": [
+    "native export templates / standalone executable",
+    "graphical rendering in this environment",
+    "Unreal Editor execution/compilation",
+    "actual performer capture",
+    "PS5 visual performance"
+  ]
+}

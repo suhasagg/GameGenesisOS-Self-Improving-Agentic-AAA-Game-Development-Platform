@@ -1,0 +1,22 @@
+{
+  "attack_count": 4,
+  "checks": {
+    "all_guardians_defeated": true,
+    "combat": true,
+    "dialogue_and_expression": true,
+    "full_quest_loop": true,
+    "inventory_relic": true,
+    "optional_face_track_loaded": true,
+    "optional_imported_morph_rig": true,
+    "physical_gate_locked_and_unlocked": true,
+    "physical_traversal": true,
+    "save_roundtrip": true
+  },
+  "engine": "Godot physics runtime",
+  "health_min": 80,
+  "passed": true,
+  "reason": "completed",
+  "schema": "genesis.engine-playtest.v1",
+  "stage": 5,
+  "ticks": 971
+}

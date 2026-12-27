@@ -15,3 +15,29 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: genesis plan examples/brief.json output/manifest.json --engine langgraph
       - run: genesis face-demo output/face.json
+  game-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Godot 4.8
+        run: |
+          curl --fail --location --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.8-stable_linux.x86_64
+          sudo ln -s /tmp/godot/Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+      - run: pip install -e .
+      - run: python -m unittest discover -s tests -p test_gamebuild.py -v
+      - run: genesis build-game examples/brief.json output/ci-game --seed 42 --playtest --improve
+      - run: genesis pack-game output/ci-game output/RelicSignal.pck
+      - run: godot --headless --main-pack output/RelicSignal.pck --fixed-fps 60 -- --playtest --report "$PWD/output/pack-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relic-signal-playable-pack
+          path: |
+            output/RelicSignal.pck
+            output/pack-report.json
+            output/ci-game/playtest-report.json
