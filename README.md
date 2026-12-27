@@ -108,7 +108,18 @@ curl -H "Authorization: Bearer $GENESIS_API_TOKEN" -H 'Content-Type: application
 
 Local MCP: `pip install -e '.[mcp]' && python -m gamegenesis.mcp_server`. This exposes two bounded tool methods on stdio; there is no A2A service, hosted vector database or distributed cluster in this version.
 
-## Runway cinematic integration
+## Runway 3D asset and cinematic integration
+
+Runway also supports genuine GLB mesh generation. The optional adapter supports Trellis 2, Tripo H3.1/H3.5 and Hunyuan 3D 3.1 Pro, with model-specific single/multi-view reference validation and explicit spend approval. It never submits private Drive images automatically. Use original, licensed reference art only.
+
+```bash
+# Set RUNWAYML_API_SECRET in your local environment before approving paid tasks.
+genesis runway-mesh tripo3d_h3_5 --prompt 'Original fictional expedition scout, neutral A-pose, realistic proportions, charcoal technical outfit, detailed fabric and ceramic armor' --approve-paid
+# Or pass a JSON array of approved hosted views: [{"uri":"https://your-authorized-host/...","type":"front"}]
+genesis runway-mesh tripo3d_h3_5 --views examples/your-authorized-views.json --approve-paid
+genesis runway-wait TASK_ID
+```
+Generated meshes are not necessarily skinned, expression-ready or game optimized: rigging, FACS morph authoring/retargeting, texture/LOD work and human review are required. See [official mesh inputs](https://docs.dev.runwayml.com/assets/inputs/#3d-mesh-inputs).
 
 `gamegenesis.runway.Runway` accepts an explicitly approved image-to-video request using the current model, ratio, duration and a licensed HTTPS reference. `submit()` returns a task ID. `wait()` polls by ID and returns provider output URLs; archive valid outputs before expiration. POST generation is never blindly retried because it can incur charges. Set `RUNWAYML_API_SECRET` locally; never put keys in Git. No live paid task was invoked in local testing.
 

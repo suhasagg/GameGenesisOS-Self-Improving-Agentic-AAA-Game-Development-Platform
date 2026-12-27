@@ -56,6 +56,14 @@ class WorkflowTests(unittest.TestCase):
         args=dict(model='configured-model',prompt_image='https://example.invalid/ref.jpg',prompt_text='Establishing shot',duration=5,ratio='1280:720')
         with self.assertRaises(PermissionError): r.submit(**args,approved=False)
         client.post.assert_not_called();client.post.return_value.json.return_value={'id':'task-123'};self.assertEqual(r.submit(**args,approved=True),'task-123');client.post.assert_called_once()
+    def test_runway_mesh(self):
+        client=Mock();client.post.return_value.json.return_value={'id':'mesh-1'};r=Runway('key',client)
+        with self.assertRaises(PermissionError): r.submit_mesh(model='tripo3d_h3_5',approved=False,prompt_text='hero')
+        with self.assertRaises(ValueError): r.submit_mesh(model='trellis_2',approved=True,prompt_text='hero')
+        self.assertEqual(r.submit_mesh(model='tripo3d_h3_5',approved=True,prompt_text='original hero'),'mesh-1');client.post.assert_called_with('text_to_mesh',json={'model':'tripo3d_h3_5','promptText':'original hero'})
+        self.assertEqual(r.submit_mesh(model='trellis_2',approved=True,references=[{'uri':'https://example.invalid/original.png'}]),'mesh-1');client.post.assert_called_with('image_to_mesh',json={'model':'trellis_2','imageUri':'https://example.invalid/original.png'})
+        with self.assertRaises(ValueError): r.submit_mesh(model='tripo3d_h3_5',approved=True,references=[{'uri':'https://example.invalid/a','type':'front'},{'uri':'https://example.invalid/b','type':'back'}])
+        with self.assertRaises(ValueError): r.submit_mesh(model='hunyuan_3d_3_1_pro',approved=True,references=[{'uri':'https://example.invalid/a','type':'left'}])
     def test_api(self):
         import os
         from fastapi.testclient import TestClient
