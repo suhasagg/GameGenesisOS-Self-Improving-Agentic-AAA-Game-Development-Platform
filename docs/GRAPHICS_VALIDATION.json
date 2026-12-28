@@ -1,0 +1,212 @@
+{
+  "schema": "genesis.graphics.improvement.v1",
+  "source_scene_sha256": "4f236ea2d8cb7f679503d43e317574c509fc59cb2f191e5af66e17ab2f53a8ca",
+  "reference_source": "same-scene high-sample Cycles reference",
+  "frame_ids": [
+    1
+  ],
+  "resolution": [
+    320,
+    180
+  ],
+  "candidate_budget": 4,
+  "wall_budget_seconds": 180,
+  "history": [
+    {
+      "id": "baseline",
+      "profile": {
+        "samples": 2,
+        "bounces": 4,
+        "denoise": false
+      },
+      "status": "baseline",
+      "metrics": {
+        "reference_error": 0.06255859211087228,
+        "reference_score": 0.9374414078891278,
+        "frames": [
+          {
+            "frame": 1,
+            "rgb_mae": 0.06845536082983017,
+            "luma_mae": 0.06600414216518402,
+            "gradient_mae": 0.09365852177143097,
+            "reference_error": 0.06255859211087228,
+            "reference_score": 0.9374414078891278,
+            "candidate_dark_fraction": 0.014565972222222221,
+            "candidate_highlight_fraction": 0.0001388888888888889,
+            "reference_sha256": "766768594964442042a8e2fb56b9b8cddbfcd4b9c9ed4edf4e99e00ca3431dd2",
+            "candidate_sha256": "bdd32460fd840f8d6fc1d998473095dc9e54e03231a56d3a600ec1e756ed3ae4"
+          }
+        ],
+        "metric": "display-space RGB/luma/gradient reference fidelity; lower error is better",
+        "photorealism_verified": false
+      },
+      "render": {
+        "wall_seconds": 1.6213165570002275,
+        "renderer": "Blender 4.3.2 Cycles CPU",
+        "render_seconds": [
+          {
+            "frame": 1,
+            "seconds": 0.24455132200000662
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate_01",
+      "profile": {
+        "samples": 2,
+        "bounces": 4,
+        "denoise": true
+      },
+      "status": "rejected_invalid_render",
+      "error": "Blender failed (1); see candidate_01/blender.log"
+    },
+    {
+      "id": "candidate_02",
+      "profile": {
+        "samples": 16,
+        "bounces": 4,
+        "denoise": false
+      },
+      "render": {
+        "wall_seconds": 2.2212971159997323,
+        "renderer": "Blender 4.3.2 Cycles CPU",
+        "render_seconds": [
+          {
+            "frame": 1,
+            "seconds": 0.9667772409998179
+          }
+        ]
+      },
+      "metrics": {
+        "reference_error": 0.014357458241283894,
+        "reference_score": 0.9856425417587161,
+        "frames": [
+          {
+            "frame": 1,
+            "rgb_mae": 0.015697645023465157,
+            "luma_mae": 0.01494391355663538,
+            "gradient_mae": 0.021879766136407852,
+            "reference_error": 0.014357458241283894,
+            "reference_score": 0.9856425417587161,
+            "candidate_dark_fraction": 0.0024652777777777776,
+            "candidate_highlight_fraction": 6.944444444444444e-05,
+            "reference_sha256": "766768594964442042a8e2fb56b9b8cddbfcd4b9c9ed4edf4e99e00ca3431dd2",
+            "candidate_sha256": "71d503f53988999c9c6429cd31b0b6904b502b7790a36a8538661e8051d4eddb"
+          }
+        ],
+        "metric": "display-space RGB/luma/gradient reference fidelity; lower error is better",
+        "photorealism_verified": false
+      },
+      "status": "accepted"
+    },
+    {
+      "id": "candidate_03",
+      "profile": {
+        "samples": 16,
+        "bounces": 4,
+        "denoise": true
+      },
+      "status": "rejected_invalid_render",
+      "error": "Blender failed (1); see candidate_03/blender.log"
+    },
+    {
+      "id": "candidate_04",
+      "profile": {
+        "samples": 32,
+        "bounces": 4,
+        "denoise": false
+      },
+      "render": {
+        "wall_seconds": 3.1278739499998665,
+        "renderer": "Blender 4.3.2 Cycles CPU",
+        "render_seconds": [
+          {
+            "frame": 1,
+            "seconds": 1.821579753000151
+          }
+        ]
+      },
+      "metrics": {
+        "reference_error": 0.00956901707686484,
+        "reference_score": 0.9904309829231351,
+        "frames": [
+          {
+            "frame": 1,
+            "rgb_mae": 0.010453407652676105,
+            "luma_mae": 0.00996258482336998,
+            "gradient_mae": 0.014617007225751877,
+            "reference_error": 0.00956901707686484,
+            "reference_score": 0.9904309829231351,
+            "candidate_dark_fraction": 0.0014236111111111112,
+            "candidate_highlight_fraction": 0.0,
+            "reference_sha256": "766768594964442042a8e2fb56b9b8cddbfcd4b9c9ed4edf4e99e00ca3431dd2",
+            "candidate_sha256": "7ce1085cc69387d44323e957ce2ba8ba827cf51b8c148d3f23f8fa84011938fb"
+          }
+        ],
+        "metric": "display-space RGB/luma/gradient reference fidelity; lower error is better",
+        "photorealism_verified": false
+      },
+      "status": "accepted"
+    }
+  ],
+  "photorealism_verified": false,
+  "ps5_certified": false,
+  "human_visual_review_required": true,
+  "source_modified": false,
+  "reference_render": {
+    "wall_seconds": 8.450843802000236,
+    "renderer": "Blender 4.3.2 Cycles CPU",
+    "render_seconds": [
+      {
+        "frame": 1,
+        "seconds": 6.7678226480002195
+      }
+    ]
+  },
+  "status": "completed",
+  "selected": {
+    "profile": {
+      "samples": 32,
+      "bounces": 4,
+      "denoise": false
+    },
+    "renderer": "Blender Cycles CPU",
+    "frames": [
+      1
+    ],
+    "resolution": [
+      320,
+      180
+    ],
+    "seed": 7,
+    "source_scene_sha256": "4f236ea2d8cb7f679503d43e317574c509fc59cb2f191e5af66e17ab2f53a8ca",
+    "capture_directory": "candidate_04"
+  },
+  "best_metrics": {
+    "reference_error": 0.00956901707686484,
+    "reference_score": 0.9904309829231351,
+    "frames": [
+      {
+        "frame": 1,
+        "rgb_mae": 0.010453407652676105,
+        "luma_mae": 0.00996258482336998,
+        "gradient_mae": 0.014617007225751877,
+        "reference_error": 0.00956901707686484,
+        "reference_score": 0.9904309829231351,
+        "candidate_dark_fraction": 0.0014236111111111112,
+        "candidate_highlight_fraction": 0.0,
+        "reference_sha256": "766768594964442042a8e2fb56b9b8cddbfcd4b9c9ed4edf4e99e00ca3431dd2",
+        "candidate_sha256": "7ce1085cc69387d44323e957ce2ba8ba827cf51b8c148d3f23f8fa84011938fb"
+      }
+    ],
+    "metric": "display-space RGB/luma/gradient reference fidelity; lower error is better",
+    "photorealism_verified": false
+  },
+  "improved": true,
+  "reference_error_reduction": 0.05298957503400744,
+  "verification_scope": "Actual local Blender 4.3.2 CPU Cycles render of original build_graphics_demo.py scene; 320x180, 1 frame. No native Unreal or PS5 execution.",
+  "reference_error_reduction_percent": 84.7039,
+  "denoiser_note": "Installed Blender build lacks OpenImageDenoise support; candidates 01 and 03 failed without modifying the baseline. Candidates 02 and 04 used actual non-denoised renders.",
+  "reproduce_command": "genesis improve-graphics output/graphics-demo.blend output/graphics-improvement --width 320 --height 180 --samples 2 --bounces 4 --max-candidates 4 --budget-seconds 180 --candidate-timeout 90 --threads 4"
+}

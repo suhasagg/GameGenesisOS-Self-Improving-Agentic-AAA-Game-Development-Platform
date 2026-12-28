@@ -21,7 +21,31 @@ def main():
     p=sub.add_parser('build-aaa'); p.add_argument('game',type=Path); p.add_argument('destination',type=Path); p.add_argument('--catalog',type=Path); p.add_argument('--profile',choices=['quality30','performance60','cinematic'],default='performance60'); p.add_argument('--strict',action='store_true'); p.add_argument('--face-plugin',type=Path)
     p=sub.add_parser('inspect-aaa-asset'); p.add_argument('input',type=Path)
     p=sub.add_parser('profile-aaa'); p.add_argument('csv',type=Path); p.add_argument('--profile',choices=['quality30','performance60','cinematic'],default='performance60'); p.add_argument('--hardware',required=True); p.add_argument('--build',required=True)
+    p=sub.add_parser('improve-graphics', help='Render and compare bounded Cycles quality candidates')
+    p.add_argument('scene',type=Path); p.add_argument('destination',type=Path)
+    p.add_argument('--reference-dir',type=Path); p.add_argument('--frames',type=int,nargs='+',default=[1])
+    p.add_argument('--width',type=int,default=640); p.add_argument('--height',type=int,default=360)
+    p.add_argument('--samples',type=int,default=8); p.add_argument('--bounces',type=int,default=4)
+    p.add_argument('--denoise',action='store_true'); p.add_argument('--max-candidates',type=int,default=4)
+    p.add_argument('--budget-seconds',type=int,default=600); p.add_argument('--candidate-timeout',type=int,default=180)
+    p.add_argument('--threads',type=int,default=4); p.add_argument('--blender',default='blender')
+    p=sub.add_parser('select-ue-graphics', help='Rank aligned UE captures with measured performance gates')
+    p.add_argument('manifest',type=Path); p.add_argument('--output',type=Path)
     args=ap.parse_args()
+    if args.cmd=='improve-graphics':
+        from .graphics import improve_graphics,RenderProfile
+        r=improve_graphics(args.scene,args.destination,reference_dir=args.reference_dir,frames=args.frames,
+                           width=args.width,height=args.height,baseline=RenderProfile(args.samples,args.bounces,args.denoise),
+                           max_candidates=args.max_candidates,budget_seconds=args.budget_seconds,
+                           candidate_timeout=args.candidate_timeout,threads=args.threads,blender=args.blender)
+        print(json.dumps({'report':str(args.destination/'report.json'),'selected':r['selected'],
+                          'improved':r['improved'],'reference_error_reduction':r['reference_error_reduction']},indent=2));return
+    if args.cmd=='select-ue-graphics':
+        from .graphics import select_ue_captures
+        r=select_ue_captures(args.manifest)
+        if args.output:
+            with args.output.open('x',encoding='utf-8') as f:json.dump(r,f,indent=2)
+        print(json.dumps(r,indent=2));raise SystemExit(0 if r['passed'] else 1)
     if args.cmd=='build-aaa':
         from .aaa import compile_aaa
         r=compile_aaa(args.game,args.destination,catalog=args.catalog,profile=args.profile,strict=args.strict,face_plugin=args.face_plugin)

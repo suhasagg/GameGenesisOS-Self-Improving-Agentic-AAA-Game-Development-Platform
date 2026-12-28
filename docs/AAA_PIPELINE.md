@@ -89,6 +89,10 @@ genesis profile-aaa captures/measured.csv --profile performance60 \
 
 The evaluator computes nearest-rank p95 and p99, peak VRAM, checks budgets and exits nonzero if they fail. It outputs targeted adjustment recommendations; rebuild with a selected new profile and measure again. It does not automatically mutate source or invent timing samples. The CSV hash is recorded, but independent provenance and visual review are necessary. No official PS5 SDK, performance measurement or console certification is supplied.
 
+### 6. Autonomous graphics candidate selection
+
+Use the [graphics improvement pipeline](GRAPHICS_IMPROVEMENT.md) for an actual bounded offline Cycles render-and-evaluate loop. For native Unreal builds, the capture selector compares same-shot PNGs and measured CSVs, rejects performance budget violations, and returns the strongest non-regressing candidate ID; it does not invent render data or run Unreal automatically.
+
 ### Local verification and remaining requirements
 
 - The original Blender generator has been executed locally, with all eleven GLBs passing the bounded PBR and embedded asset metadata audit. The UE compiler staged a real project from those GLBs. See [local verification](AAA_VALIDATION.json).

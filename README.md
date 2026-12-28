@@ -163,6 +163,20 @@ genesis build-aaa output/aaa-game/game.json output/RelicSignalAAA --catalog outp
 
 Use `--strict` with all authorized environment and fully rigged character inputs. Native MetaHuman/Blueprint references require installed, assembled content; they are not bundled. See the [documented local validation](docs/AAA_VALIDATION.json) and the engineering guide for UE import, PIE, cinematics and hardware tests. No photorealistic human asset, Unreal build, measured GPU performance or PS5 certification is claimed. The Godot demo is still the verified playable runtime.
 
+## Autonomous graphics improvement
+
+The [reference-guided graphics optimizer](docs/GRAPHICS_IMPROVEMENT.md) closes the feedback loop for actual offline Cycles renders. It renders a baseline and bounded candidates, evaluates RGB/luminance/detail fidelity against aligned reference frames, rejects regressions/timeouts, and emits the best measured profile with hashed image evidence. There is also an Unreal capture selector that combines aligned frame comparisons with real hardware timing and VRAM budget gates.
+
+```bash
+pip install -e '.[graphics]'
+blender -b --factory-startup --python-exit-code 1 --python blender/build_graphics_demo.py -- output/graphics-demo.blend
+genesis improve-graphics output/graphics-demo.blend output/graphics-experiment --width 640 --height 360
+# With actual native UE captures and telemetry:
+genesis select-ue-graphics captures/experiment.json --output captures/selection.json
+```
+
+This self-improves technical render fidelity through denoising, sample count and light-transport parameters, rather than claiming a learned photorealism score, generating new character geometry, or modifying engine source. Native UE capture is operator-driven; automated UE rendering and genuine photorealistic asset quality remain separate validation tasks.
+
 ## Unreal Engine / high-fidelity path
 
 See the [new AAA pipeline](docs/AAA_PIPELINE.md) and [original engine integration guide](docs/UNREAL.md). Import a properly licensed full-body character with a visually validated facial rig, PBR textures, wrinkle maps, eye occlusion, hair and skeletal LODs. Add the `GenesisFace` plugin for generic custom rigs, or use MetaHuman Animator/Live Link for native MetaHuman control rigs. Run Unreal Insights on actual target hardware before claiming a performance target. PS5 SDKs and official console deployment are not included.
