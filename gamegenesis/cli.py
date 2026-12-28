@@ -18,7 +18,21 @@ def main():
     p=sub.add_parser('pack-game'); p.add_argument('project',type=Path); p.add_argument('destination',type=Path); p.add_argument('--godot',default='godot')
     p=sub.add_parser('export-game'); p.add_argument('project',type=Path); p.add_argument('destination',type=Path); p.add_argument('--godot',default='godot'); p.add_argument('--preset',choices=['Linux','Windows','Web'],default='Linux')
     p=sub.add_parser('inspect-glb'); p.add_argument('input',type=Path)
+    p=sub.add_parser('build-aaa'); p.add_argument('game',type=Path); p.add_argument('destination',type=Path); p.add_argument('--catalog',type=Path); p.add_argument('--profile',choices=['quality30','performance60','cinematic'],default='performance60'); p.add_argument('--strict',action='store_true'); p.add_argument('--face-plugin',type=Path)
+    p=sub.add_parser('inspect-aaa-asset'); p.add_argument('input',type=Path)
+    p=sub.add_parser('profile-aaa'); p.add_argument('csv',type=Path); p.add_argument('--profile',choices=['quality30','performance60','cinematic'],default='performance60'); p.add_argument('--hardware',required=True); p.add_argument('--build',required=True)
     args=ap.parse_args()
+    if args.cmd=='build-aaa':
+        from .aaa import compile_aaa
+        r=compile_aaa(args.game,args.destination,catalog=args.catalog,profile=args.profile,strict=args.strict,face_plugin=args.face_plugin)
+        print(json.dumps({'destination':str(args.destination),'gate':r['gate'],'engine_verified':False},indent=2));return
+    if args.cmd=='inspect-aaa-asset':
+        from .aaa import inspect_asset
+        print(json.dumps(inspect_asset(args.input),indent=2));return
+    if args.cmd=='profile-aaa':
+        from .aaa import assess_performance
+        r=assess_performance(args.csv,args.profile,hardware=args.hardware,build=args.build)
+        print(json.dumps(r,indent=2));raise SystemExit(0 if r['passed'] else 1)
     if args.cmd=='plan':
         result=run(Brief(**json.loads(args.brief.read_text())),engine=args.engine)
         if args.llm:

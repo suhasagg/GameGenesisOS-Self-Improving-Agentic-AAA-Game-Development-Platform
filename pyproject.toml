@@ -16,4 +16,4 @@ genesis = "gamegenesis.cli:main"
 [tool.setuptools.packages.find]
 include = ["gamegenesis*"]
 [tool.setuptools.package-data]
-gamegenesis = ["runtime/godot/project.godot", "runtime/godot/main.tscn", "runtime/godot/game.json", "runtime/godot/export_presets.cfg", "runtime/godot/scripts/*.gd"]
+gamegenesis = ["runtime/godot/project.godot", "runtime/godot/main.tscn", "runtime/godot/game.json", "runtime/godot/export_presets.cfg", "runtime/godot/scripts/*.gd", "runtime/ue5/*.uproject", "runtime/ue5/Config/*.ini", "runtime/ue5/Source/*.cs", "runtime/ue5/Source/GenesisAAA/*", "runtime/ue5/Content/Python/*.py"]

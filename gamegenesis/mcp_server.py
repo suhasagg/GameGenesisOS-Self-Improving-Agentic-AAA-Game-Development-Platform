@@ -17,4 +17,10 @@ def playable_manifest(title:str,genre:str,premise:str,seed:int=42,difficulty:str
     """Compile a bounded playable 3D world, NPC and quest manifest without writing files or spending credits."""
     config,report=compile_game(Brief(title,genre,premise),seed=seed,difficulty=difficulty,theme=theme)
     return {'config':config,'report':report}
+@mcp.tool()
+def aaa_graphics_plan(title:str,genre:str,premise:str,profile:str="performance60",seed:int=42)->dict:
+    """Plan high-fidelity UE5 production without importing assets, spending credits or claiming hardware performance."""
+    from .aaa import graphics_plan
+    game,_=compile_game(Brief(title,genre,premise),seed=seed)
+    return graphics_plan(profile,game)
 if __name__=='__main__': mcp.run()

@@ -1,5 +1,7 @@
 # Engine integration and facial realism
 
+**New:** [UE5 high-fidelity production pipeline](AAA_PIPELINE.md) includes a generated native C++ project, imported assets, graphics configuration, cinematics and a gameplay prototype. The graybox handoff described below remains available. The new native code still requires an Unreal build and PIE validation.
+
 1. Create an Unreal Engine 5.6+ C++ third-person project. Copy `unreal/Plugins/GenesisFace` into the project's `Plugins` folder. Regenerate project files, compile and enable Genesis Face. The provided plugin is source-only; Unreal was unavailable for compilation in the development environment.
 2. For the original procedural preview, build the GLB via Blender and import with the engine's skeletal mesh / morph target import options as available for the glTF importer. A production custom character should have morph targets intentionally sculpted for the 52 canonical names listed in `gamegenesis/face.py`. Validate all mappings visually. Preview meshes have a partial face rig and rigid segment skin weights for demonstration only.
 3. Add `GenesisFaceComponent` to an NPC Actor Blueprint; set `FaceMesh` to the relevant skeletal component. Map canonical channel names to the actual morph targets in `ChannelMap`. For multiple meshes create one component per mesh if necessary. Do not use arbitrary direct names for a MetaHuman's proprietary rig.

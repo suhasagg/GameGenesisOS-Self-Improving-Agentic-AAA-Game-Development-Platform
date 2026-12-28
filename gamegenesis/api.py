@@ -75,3 +75,16 @@ def playable(request:PlayableRequest):
         return {'config':config,'report':report}
     except ValueError as e:raise HTTPException(422,str(e))
     except ImportError:raise HTTPException(503,'install agent extra for LangGraph')
+
+class AAARequest(PlayableRequest):
+    profile:Literal["quality30","performance60","cinematic"]="performance60"
+@app.post("/v1/aaa-plan",dependencies=[Depends(auth)])
+def aaa_plan(request:AAARequest):
+    from .aaa import graphics_plan
+    data=request.model_dump();profile=data.pop("profile")
+    options={k:data.pop(k) for k in ("seed","difficulty","theme","engine")}
+    try:
+        game,_=compile_game(Brief(**data),**options)
+        return graphics_plan(profile,game)
+    except ValueError as e:raise HTTPException(422,str(e))
+    except ImportError:raise HTTPException(503,"install agent extra for LangGraph")

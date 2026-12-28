@@ -151,13 +151,25 @@ Generated meshes are not necessarily skinned, expression-ready or game optimized
 
 `gamegenesis.runway.Runway` accepts an explicitly approved image-to-video request using the current model, ratio, duration and a licensed HTTPS reference. `submit()` returns a task ID. `wait()` polls by ID and returns provider output URLs; archive valid outputs before expiration. POST generation is never blindly retried because it can incur charges. Set `RUNWAYML_API_SECRET` locally; never put keys in Git. No live paid task was invoked in local testing.
 
+## UE5 AAA-target production upgrade
+
+The new [UE5 high-fidelity production pipeline](docs/AAA_PIPELINE.md) builds a native C++ project from the playable manifest and an explicitly approved asset catalog. It includes a procedural Blender library of 11 embedded-PBR environment GLBs, hash-pinned staging, GLB structural/rig checks, UE editor asset import and Nanite enablement, Lumen/VSM/TSR profiles, gameplay source, Sequencer cameras, and a Movie Render Queue job. Hardware evidence gates assess measured frame-time percentiles and memory rather than assuming performance.
+
+```bash
+genesis build-game examples/brief.json output/aaa-game --playtest
+blender -b --python blender/build_aaa_environment.py -- output/aaa-assets 512
+genesis build-aaa output/aaa-game/game.json output/RelicSignalAAA --catalog output/aaa-assets/catalog.json --profile performance60 --face-plugin unreal/Plugins/GenesisFace
+```
+
+Use `--strict` with all authorized environment and fully rigged character inputs. Native MetaHuman/Blueprint references require installed, assembled content; they are not bundled. See the [documented local validation](docs/AAA_VALIDATION.json) and the engineering guide for UE import, PIE, cinematics and hardware tests. No photorealistic human asset, Unreal build, measured GPU performance or PS5 certification is claimed. The Godot demo is still the verified playable runtime.
+
 ## Unreal Engine / high-fidelity path
 
-See [engine integration guide](docs/UNREAL.md). Import a properly licensed full-body character with a visually validated facial rig, PBR textures, wrinkle maps, eye occlusion, hair and skeletal LODs. Add the `GenesisFace` plugin for generic custom rigs, or use MetaHuman Animator/Live Link for native MetaHuman control rigs. Run Unreal Insights on actual target hardware before claiming a performance target. PS5 SDKs and official console deployment are not included.
+See the [new AAA pipeline](docs/AAA_PIPELINE.md) and [original engine integration guide](docs/UNREAL.md). Import a properly licensed full-body character with a visually validated facial rig, PBR textures, wrinkle maps, eye occlusion, hair and skeletal LODs. Add the `GenesisFace` plugin for generic custom rigs, or use MetaHuman Animator/Live Link for native MetaHuman control rigs. Run Unreal Insights on actual target hardware before claiming a performance target. PS5 SDKs and official console deployment are not included.
 
 ## Validation & scope
 
-The local Python tests cover native agent execution, repair, SQLite, API authorization, facial filtering/retargeting, consent and mocked external adapters. CI includes the optional LangGraph branch. Blender is exercised locally to generate the original preview. MediaPipe capture requires its optional packages and model, paid Runway and LLM calls require credentials, and Unreal plugin build/hardware verification must run on a machine with the engine. This is a production-oriented foundation; high-end photoreal assets, finished Unreal gameplay levels, full body deformation, distributed orchestration, live service deployment and hardware-qualified certification are not supplied by this repository. The Godot vertical slice and runtime pack are verified through actual headless physics playtests. Standalone platform builds and graphical quality still require human verification.
+The local Python tests cover native agent execution, repair, SQLite, API authorization, facial filtering/retargeting, consent and mocked external adapters. CI includes the optional LangGraph branch. Blender is exercised locally to generate the original preview. MediaPipe capture requires its optional packages and model, paid Runway and LLM calls require credentials, and Unreal plugin build/hardware verification must run on a machine with the engine. This is a production-oriented foundation; verified high-end photoreal assets, compiled and tested Unreal gameplay, production body deformation, distributed orchestration, live service deployment and hardware-qualified certification are not supplied by this repository. Native UE5 project source, import automation and rendering configuration are supplied by the AAA pipeline. The Godot vertical slice and runtime pack are verified through actual headless physics playtests. Standalone platform builds and graphical quality still require human verification.
 
 ## Primary docs
 - [MetaHuman Animator, real-time animation](https://dev.epicgames.com/documentation/metahuman/realtime-animation-for-metahumans-in-unreal-engine)
